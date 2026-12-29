@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#e85d3f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Dragon Sneak — Pocket Giggles</title>
+  <meta name="description" content="Sneak, hatch, and save all five dragon lands! A cozy dragon egg-sneaking adventure on Pocket Giggles.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app" aria-label="Dragon Sneak game">
+    <canvas id="game" aria-label="Dragon Sneak playfield"></canvas>
+    <div id="ui-root" aria-live="polite"></div>
+  </main>
+
+  <!-- Core modules (core-builder) -->
+  <script src="js/data.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/net.js"></script>
+  <script src="js/parents.js"></script>
+
+  <!-- Gameplay & UI modules (game-builder) -->
+  <script src="js/dragons.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/stealth.js"></script>
+  <script src="js/lair.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

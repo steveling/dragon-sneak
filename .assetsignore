@@ -1,0 +1,10 @@
+# Only the game itself is served; everything else stays private.
+.*
+node_modules
+scripts
+tests
+README.md
+wrangler.jsonc
+worker.js
+package.json
+package-lock.json

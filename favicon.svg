@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="eggGlow" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#fff4b0" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#ffc93c" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#e85d3f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="eggBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffe18c"/>
+      <stop offset="48%" stop-color="#ff8a4c"/>
+      <stop offset="100%" stop-color="#d63a2f"/>
+    </linearGradient>
+    <linearGradient id="flameTip" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#ff6b35"/>
+      <stop offset="60%" stop-color="#ffc93c"/>
+      <stop offset="100%" stop-color="#fff9cc"/>
+    </linearGradient>
+  </defs>
+  <!-- Warm coral rounded badge -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#e85d3f" stroke="#2b1d14" stroke-width="3"/>
+  <circle cx="32" cy="34" r="24" fill="url(#eggGlow)"/>
+  <!-- Tiny playful crown-flame behind egg -->
+  <path d="M32 6 C35 12, 41 13, 39 20 C36 17, 34 18, 32 21 C30 18, 28 17, 25 20 C23 13, 29 12, 32 6 Z"
+        fill="url(#flameTip)" stroke="#2b1d14" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Cute dragon egg -->
+  <path d="M32 14 C21 14, 15 29, 15 41 C15 51, 22.5 56, 32 56 C41.5 56, 49 51, 49 41 C49 29, 43 14, 32 14 Z"
+        fill="url(#eggBody)" stroke="#2b1d14" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Golden scale spots -->
+  <ellipse cx="25" cy="34" rx="4.5" ry="5.5" transform="rotate(-14 25 34)" fill="#ffe066" opacity="0.9"/>
+  <ellipse cx="38" cy="38" rx="4" ry="5" transform="rotate(16 38 38)" fill="#ffe066" opacity="0.88"/>
+  <ellipse cx="31" cy="48" rx="5.5" ry="3.6" fill="#ffbe44" opacity="0.85"/>
+  <!-- Specular highlight -->
+  <ellipse cx="24" cy="24" rx="3.2" ry="6" transform="rotate(24 24 24)" fill="#fff8ea" opacity="0.8"/>
+  <!-- Little sparkle -->
+  <path d="M51 16 L52.6 20 L56.5 21.5 L52.6 23 L51 27 L49.4 23 L45.5 21.5 L49.4 20 Z" fill="#fff4a8"/>
+</svg>
