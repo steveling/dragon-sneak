@@ -36,6 +36,7 @@
   let fx = null;
   let floatingTexts = [];
   let portalCooldown = 0;
+  let exitArmed = false;
 
   // Player state
   const player = {
@@ -83,7 +84,7 @@
 
   // Input
   const keys = {};
-  const stick = { active: false, id: null, startX: 0, startY: 0, dx: 0, dy: 0 };
+  const stick = { active: false, dragged: false, id: null, startX: 0, startY: 0, dx: 0, dy: 0 };
   let walkTarget = null;
 
   function resize() {
@@ -150,6 +151,7 @@
     player.carryingEgg = null;
     walkTarget = null;
     portalCooldown = 1.0;
+    exitArmed = false;
     snapCamera();
     window.DS_UI.clearToasts();
     window.DS_UI.clearScreen();
@@ -743,13 +745,19 @@
         }
 
         // Exit Arch (zips straight to Camp Hatch Pedestal if carrying egg!)
-        if (map.exitArch && portalCooldown <= 0 && Math.hypot(player.x - map.exitArch.x, player.y - map.exitArch.y) < map.exitArch.r) {
-          if (player.carryingEgg) {
-            startHatch(player.carryingEgg);
+        if (map.exitArch) {
+          const exitDist = Math.hypot(player.x - map.exitArch.x, player.y - map.exitArch.y);
+          if (!exitArmed && (player.carryingEgg || exitDist > map.exitArch.r + 28)) {
+            exitArmed = true;
+          }
+          if (exitArmed && portalCooldown <= 0 && exitDist < map.exitArch.r) {
+            if (player.carryingEgg) {
+              startHatch(player.carryingEgg);
+              return;
+            }
+            enterCamp();
             return;
           }
-          enterCamp();
-          return;
         }
       }
     } else if (mode === 'lair' && lairRoom) {
@@ -927,8 +935,22 @@
 
     ctx.restore();
 
-    // Virtual thumbstick indicator (mobile touch drag!)
-    if (stick.active) {
+    // Tap-to-walk destination ring (works on both left & right sides!)
+    if (walkTarget && (mode === 'play' || mode === 'lair')) {
+      const rx = walkTarget.x - cam.x;
+      const ry = walkTarget.y - cam.y;
+      const pulse = 10 + Math.sin(time * 8) * 3;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 248, 234, 0.75)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(rx, ry, pulse, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Virtual thumbstick indicator (shows once finger actually drags!)
+    if (stick.active && stick.dragged) {
       ctx.save();
       ctx.strokeStyle = 'rgba(255, 248, 234, 0.72)';
       ctx.fillStyle = 'rgba(43, 29, 20, 0.22)';
@@ -994,7 +1016,7 @@
       }
     });
 
-    // Hybrid touch / pointer thumbstick + tap-to-walk on canvas
+    // Hybrid touch / pointer: tap ANYWHERE (left or right!) to walk; drag on left half for thumbstick
     canvas.addEventListener('pointerdown', (e) => {
       if (mode !== 'play' && mode !== 'lair') return;
       if (window.DS_SOUND) window.DS_SOUND.init();
@@ -1003,6 +1025,7 @@
       const py = e.clientY - rect.top;
       if (px < viewW * 0.45 && e.pointerType !== 'mouse') {
         stick.active = true;
+        stick.dragged = false;
         stick.id = e.pointerId;
         stick.startX = px;
         stick.startY = py;
@@ -1019,6 +1042,8 @@
       const dx = (e.clientX - rect.left) - stick.startX;
       const dy = (e.clientY - rect.top) - stick.startY;
       const d = Math.hypot(dx, dy);
+      if (!stick.dragged && d <= 12) return;
+      stick.dragged = true;
       const max = 44;
       stick.dx = d > 4 ? Math.max(-1, Math.min(1, dx / max)) : 0;
       stick.dy = d > 4 ? Math.max(-1, Math.min(1, dy / max)) : 0;
@@ -1027,7 +1052,11 @@
     ['pointerup', 'pointercancel'].forEach((ev) => {
       window.addEventListener(ev, (e) => {
         if (stick.active && e.pointerId === stick.id) {
+          if (ev === 'pointerup' && !stick.dragged) {
+            walkTarget = { x: stick.startX + cam.x, y: stick.startY + cam.y };
+          }
           stick.active = false;
+          stick.dragged = false;
           stick.id = null;
           stick.dx = 0;
           stick.dy = 0;

@@ -142,8 +142,8 @@
       id: id,
       w: WORLD_W,
       h: WORLD_H,
-      spawn: { x: 220, y: 800 },
-      exitArch: { x: 210, y: 820, r: 62 },
+      spawn: { x: 315, y: 760 },
+      exitArch: { x: 155, y: 865, r: 54 },
       nestEntrance: { x: 1090, y: 500 },
       nest: { x: 1320, y: 260, baseAngle: Math.PI * 0.72, sweepHalf: 0.78, coneRange: 270, coneHalfWidth: 0.43 },
       eggPos: { x: 1245, y: 315 },
@@ -153,7 +153,7 @@
         { x: 960, y: 520 },
         { x: 740, y: 650 },
         { x: 460, y: 740 },
-        { x: 210, y: 820 }
+        { x: 155, y: 865 }
       ],
       solids: [],
       covers: [],
